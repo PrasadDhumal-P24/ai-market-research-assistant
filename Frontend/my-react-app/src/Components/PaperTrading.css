@@ -1,0 +1,114 @@
+/* .paper-trading {
+  padding: 26px;
+  background: linear-gradient(145deg, #121d30, #0d1625);
+  border: 1px solid #29364c;
+  border-radius: 18px;
+  box-shadow: 0 12px 35px #00000015;
+}
+
+.paper-trading__header h2 {
+  color: #f5f7ff;
+  font-family: 'Manrope', sans-serif;
+  font-size: 21px;
+  letter-spacing: -0.4px;
+}
+
+.paper-trading__subtitle {
+  color: #91a0b8;
+}
+
+.paper-trading__badge {
+  color: #c7d2fe;
+  background: #6366f114;
+  border-color: #6366f16b;
+}
+
+.paper-trading__balance {
+  background: #0b1423;
+  border-color: #2c3a50;
+  border-radius: 13px;
+}
+
+.paper-trading__balance span {
+  color: #91a0b8;
+  font-size: 12px;
+}
+
+.paper-trading__balance strong {
+  color: #f5f7ff;
+  font-family: 'Manrope', sans-serif;
+}
+
+.paper-trading__field label {
+  color: #cbd5e1;
+  font-size: 12px;
+}
+
+.paper-trading__field input {
+  padding: 12px;
+  background: #0a1220;
+  border-color: #2d3b53;
+  border-radius: 9px;
+}
+
+.paper-trading__field input:focus {
+  outline: none;
+  border-color: #818cf8;
+  box-shadow: 0 0 0 3px #818cf81c;
+}
+
+.paper-trading__buy {
+  background: #6366f1;
+}
+
+.paper-trading__sell {
+  background: #26364d;
+}
+
+.paper-trading__actions button {
+  min-height: 40px;
+  border-radius: 9px;
+}
+
+.paper-trading__table-wrap {
+  border: 1px solid #263249;
+  border-radius: 11px;
+}
+
+.paper-trading__table-wrap th {
+  background: #111d30;
+  color: #9eacc4;
+}
+
+.paper-trading__table-wrap th,
+.paper-trading__table-wrap td {
+  padding: 13px 15px;
+}
+
+.paper-trading__table-wrap tbody tr:hover {
+  background: #ffffff06;
+}
+
+.paper-trading__message {
+  border-color: #35435b;
+  background: #0b1423;
+}
+
+.paper-trading__disclaimer {
+  line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+  .paper-trading {
+    padding: 17px;
+    border-radius: 14px;
+  }
+
+  .paper-trading__table-wrap table {
+    min-width: 540px;
+  }
+}
+
+.trading-section-wrap .paper-trading {
+  margin-top: 0;
+} */
