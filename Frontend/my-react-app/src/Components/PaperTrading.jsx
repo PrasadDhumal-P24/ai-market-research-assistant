@@ -3,6 +3,8 @@ import { useState, useEffect } from "react";
 import "./PaperTrading.css";
 
 const STORAGE_KEY = "paperTradingData";
+const INITIAL_BALANCE = 100000;
+const RECENT_LIMIT = 5;
 
 function loadSavedState() {
     try {
@@ -15,12 +17,12 @@ function loadSavedState() {
                 balance:
                     typeof parsedData.balance === "number"
                         ? parsedData.balance
-                        : 100000,
+                        : INITIAL_BALANCE,
 
                 holdings:
                     parsedData.holdings &&
-                        typeof parsedData.holdings === "object" &&
-                        !Array.isArray(parsedData.holdings)
+                    typeof parsedData.holdings === "object" &&
+                    !Array.isArray(parsedData.holdings)
                         ? parsedData.holdings
                         : {},
 
@@ -34,25 +36,28 @@ function loadSavedState() {
     }
 
     return {
-        balance: 100000,
+        balance: INITIAL_BALANCE,
         holdings: {},
         transactions: [],
     };
 }
 
-
-
 function PaperTrading() {
     const [savedState] = useState(loadSavedState);
+
     const [balance, setBalance] = useState(savedState.balance);
     const [symbol, setSymbol] = useState("");
     const [price, setPrice] = useState("");
     const [quantity, setQuantity] = useState("");
     const [message, setMessage] = useState("");
+
     const [holdings, setHoldings] = useState(savedState.holdings);
     const [transactions, setTransactions] = useState(
         savedState.transactions
     );
+
+    const [historyVisible, setHistoryVisible] = useState(true);
+    const [showAllTransactions, setShowAllTransactions] = useState(false);
 
     const formatMoney = (amount) =>
         amount.toLocaleString("en-IN", {
@@ -78,7 +83,9 @@ function PaperTrading() {
             !Number.isFinite(total) ||
             total <= 0
         ) {
-            setMessage("Enter a valid symbol, price and whole-number quantity.");
+            setMessage(
+                "Enter a valid symbol, price and whole-number quantity."
+            );
             return;
         }
 
@@ -107,6 +114,7 @@ function PaperTrading() {
 
             const previousCost =
                 (currentHolding?.averagePrice || 0) * currentQuantity;
+
             const newAveragePrice =
                 (previousCost + total) / newQuantity;
 
@@ -151,10 +159,42 @@ function PaperTrading() {
         };
 
         setTransactions((current) => [transaction, ...current]);
+
         setMessage(
             `${type} successful: ${tradeQuantity} shares of ${stockSymbol} at ${formatMoney(tradePrice)} per share.`
         );
+
         setQuantity("");
+
+        // Show the latest transaction after a successful trade.
+        setHistoryVisible(true);
+        setShowAllTransactions(false);
+    };
+
+    // Delete one history record only.
+    // This does not reverse the trade or change holdings/balance.
+    const handleDeleteTransaction = (transactionId) => {
+        setTransactions((current) =>
+            current.filter(
+                (transaction) => transaction.id !== transactionId
+            )
+        );
+    };
+
+    // Clear all history records only.
+    // Portfolio holdings and virtual balance remain unchanged.
+    const handleClearHistory = () => {
+        if (transactions.length === 0) return;
+
+        const confirmed = window.confirm(
+            "Are you sure you want to clear all transaction history? Your virtual balance and portfolio holdings will remain unchanged."
+        );
+
+        if (!confirmed) return;
+
+        setTransactions([]);
+        setShowAllTransactions(false);
+        setMessage("Transaction history cleared successfully.");
     };
 
     useEffect(() => {
@@ -172,6 +212,18 @@ function PaperTrading() {
         }
     }, [balance, holdings, transactions]);
 
+    const totalBuys = transactions.filter(
+        (transaction) => transaction.type === "BUY"
+    ).length;
+
+    const totalSells = transactions.filter(
+        (transaction) => transaction.type === "SELL"
+    ).length;
+
+    const visibleTransactions = showAllTransactions
+        ? transactions
+        : transactions.slice(0, RECENT_LIMIT);
+
     return (
         <section className="status-card paper-trading">
             <div className="paper-trading__header">
@@ -182,7 +234,9 @@ function PaperTrading() {
                     </p>
                 </div>
 
-                <span className="paper-trading__badge">SIMULATION</span>
+                <span className="paper-trading__badge">
+                    SIMULATION
+                </span>
             </div>
 
             <div className="paper-trading__balance">
@@ -202,7 +256,9 @@ function PaperTrading() {
                 </div>
 
                 <div className="paper-trading__field">
-                    <label htmlFor="paper-price">Price per share (₹)</label>
+                    <label htmlFor="paper-price">
+                        Price per share (₹)
+                    </label>
                     <input
                         id="paper-price"
                         type="number"
@@ -222,7 +278,9 @@ function PaperTrading() {
                         min="1"
                         step="1"
                         value={quantity}
-                        onChange={(event) => setQuantity(event.target.value)}
+                        onChange={(event) =>
+                            setQuantity(event.target.value)
+                        }
                         placeholder="Enter quantity"
                     />
                 </div>
@@ -252,7 +310,8 @@ function PaperTrading() {
                 </p>
             )}
 
-            <div>
+            {/* PORTFOLIO HOLDINGS */}
+            <div className="paper-trading__section">
                 <h3>Portfolio Holdings</h3>
 
                 {Object.keys(holdings).length === 0 ? (
@@ -267,51 +326,163 @@ function PaperTrading() {
                                     <th>Average Buy Price</th>
                                 </tr>
                             </thead>
+
                             <tbody>
-                                {Object.entries(holdings).map(([stockSymbol, holding]) => (
-                                    <tr key={stockSymbol}>
-                                        <td>{stockSymbol}</td>
-                                        <td>{holding.quantity}</td>
-                                        <td>{formatMoney(holding.averagePrice)}</td>
-                                    </tr>
-                                ))}
+                                {Object.entries(holdings).map(
+                                    ([stockSymbol, holding]) => (
+                                        <tr key={stockSymbol}>
+                                            <td>{stockSymbol}</td>
+                                            <td>{holding.quantity}</td>
+                                            <td>
+                                                {formatMoney(
+                                                    holding.averagePrice
+                                                )}
+                                            </td>
+                                        </tr>
+                                    )
+                                )}
                             </tbody>
                         </table>
                     </div>
                 )}
             </div>
 
-            <div>
-                <h3>Transaction History</h3>
+            {/* TRANSACTION HISTORY */}
+            <div className="paper-trading__history">
+                <div className="paper-trading__history-header">
+                    <div>
+                        <h3>Transaction History</h3>
+                        <p className="paper-trading__history-subtitle">
+                            Track your paper trading activity.
+                        </p>
+                    </div>
 
-                {transactions.length === 0 ? (
-                    <p>No transactions yet.</p>
-                ) : (
-                    <div className="paper-trading__table-wrap">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Time</th>
-                                    <th>Type</th>
-                                    <th>Symbol</th>
-                                    <th>Quantity</th>
-                                    <th>Price</th>
-                                    <th>Total</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {transactions.map((transaction) => (
-                                    <tr key={transaction.id}>
-                                        <td>{transaction.time}</td>
-                                        <td>{transaction.type}</td>
-                                        <td>{transaction.symbol}</td>
-                                        <td>{transaction.quantity}</td>
-                                        <td>{formatMoney(transaction.price)}</td>
-                                        <td>{formatMoney(transaction.total)}</td>
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table>
+                    <div className="paper-trading__history-actions">
+                        <button
+                            type="button"
+                            className="paper-trading__history-toggle"
+                            onClick={() => setHistoryVisible((current) => !current)}
+                        >
+                            {historyVisible ? "Hide History" : "Show History"}
+                        </button>
+
+                        {historyVisible && transactions.length > RECENT_LIMIT && (
+                            <button
+                                type="button"
+                                className="paper-trading__history-toggle"
+                                onClick={() =>
+                                    setShowAllTransactions((current) => !current)
+                                }
+                            >
+                                {showAllTransactions
+                                    ? "Show Recent"
+                                    : "Show All"}
+                            </button>
+                        )}
+
+                        {historyVisible && transactions.length > 0 && (
+                            <button
+                                type="button"
+                                className="paper-trading__clear"
+                                onClick={handleClearHistory}
+                            >
+                                Clear History
+                            </button>
+                        )}
+                    </div>
+                </div>
+
+                {historyVisible && (
+                    <div className="paper-trading__history-content">
+                        <div className="paper-trading__summary">
+                            <div className="paper-trading__summary-card">
+                                <span>Total Transactions</span>
+                                <strong>{transactions.length}</strong>
+                            </div>
+
+                            <div className="paper-trading__summary-card">
+                                <span>Total Buys</span>
+                                <strong>{totalBuys}</strong>
+                            </div>
+
+                            <div className="paper-trading__summary-card">
+                                <span>Total Sells</span>
+                                <strong>{totalSells}</strong>
+                            </div>
+                        </div>
+
+                        {transactions.length === 0 ? (
+                            <p className="paper-trading__empty">
+                                No transactions yet. Your trading activity
+                                will appear here.
+                            </p>
+                        ) : (
+                            <>
+                                <div className="paper-trading__table-wrap">
+                                    <table className="paper-trading__transaction-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Time</th>
+                                                <th>Type</th>
+                                                <th>Symbol</th>
+                                                <th>Quantity</th>
+                                                <th>Price</th>
+                                                <th>Total</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+
+                                        <tbody>
+                                            {visibleTransactions.map(
+                                                (transaction) => (
+                                                    <tr key={transaction.id}>
+                                                        <td>{transaction.time}</td>
+                                                        <td>
+                                                            <span
+                                                                className={`paper-trading__type paper-trading__type--${transaction.type.toLowerCase()}`}
+                                                            >
+                                                                {transaction.type}
+                                                            </span>
+                                                        </td>
+                                                        <td>{transaction.symbol}</td>
+                                                        <td>{transaction.quantity}</td>
+                                                        <td>
+                                                            {formatMoney(transaction.price)}
+                                                        </td>
+                                                        <td>
+                                                            {formatMoney(transaction.total)}
+                                                        </td>
+                                                        <td>
+                                                            <button
+                                                                type="button"
+                                                                className="paper-trading__delete"
+                                                                onClick={() =>
+                                                                    handleDeleteTransaction(
+                                                                        transaction.id
+                                                                    )
+                                                                }
+                                                                aria-label={`Delete ${transaction.type} transaction for ${transaction.symbol}`}
+                                                                title="Delete this history record"
+                                                            >
+                                                                Delete
+                                                            </button>
+                                                        </td>
+                                                    </tr>
+                                                )
+                                            )}
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                {!showAllTransactions &&
+                                    transactions.length > RECENT_LIMIT && (
+                                        <p className="paper-trading__history-note">
+                                            Showing the latest {RECENT_LIMIT} of{" "}
+                                            {transactions.length} transactions.
+                                        </p>
+                                    )}
+                            </>
+                        )}
                     </div>
                 )}
             </div>

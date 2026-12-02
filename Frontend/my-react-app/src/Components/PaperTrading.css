@@ -1,114 +1,854 @@
-/* .paper-trading {
-  padding: 26px;
-  background: linear-gradient(145deg, #121d30, #0d1625);
-  border: 1px solid #29364c;
-  border-radius: 18px;
-  box-shadow: 0 12px 35px #00000015;
+
+/* =========================================
+   PAPER TRADING — AI MARKET RESEARCH ASSISTANT
+   Theme: Jet Black | Cerulean Blue | Neon Rose
+========================================= */
+
+.paper-trading {
+    --pt-bg: #071426;
+    --pt-card: #0b172b;
+    --pt-card-light: #101b32;
+    --pt-border: #173b58;
+    --pt-border-hover: #007ba7;
+    --pt-primary: #ff2d95;
+    --pt-primary-dark: #e8177f;
+    --pt-secondary: #007ba7;
+    --pt-text: #f4f7ff;
+    --pt-muted: #9ba9bb;
+    --pt-success: #35d6a0;
+    --pt-danger: #ff647c;
+
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    padding: 30px;
+    margin: 26px 0;
+
+    color: var(--pt-text);
+    background:
+        radial-gradient(
+            circle at 100% 0%,
+            rgba(255, 45, 149, 0.09),
+            transparent 35%
+        ),
+        linear-gradient(145deg, #0d1930, #071426 70%);
+
+    border: 1px solid var(--pt-border);
+    border-left: 5px solid var(--pt-secondary);
+    border-radius: 22px;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.025);
+
+    animation: pt-fade-in 0.65s ease both;
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
-.paper-trading__header h2 {
-  color: #f5f7ff;
-  font-family: 'Manrope', sans-serif;
-  font-size: 21px;
-  letter-spacing: -0.4px;
+.paper-trading:hover {
+    border-color: rgba(0, 123, 167, 0.65);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.28);
 }
 
-.paper-trading__subtitle {
-  color: #91a0b8;
+.paper-trading *,
+.paper-trading *::before,
+.paper-trading *::after {
+    box-sizing: border-box;
 }
 
-.paper-trading__badge {
-  color: #c7d2fe;
-  background: #6366f114;
-  border-color: #6366f16b;
+/* =========================================
+   HEADER
+========================================= */
+
+.paper-trading .paper-trading__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    flex-wrap: wrap;
+
+    margin-bottom: 26px;
 }
 
-.paper-trading__balance {
-  background: #0b1423;
-  border-color: #2c3a50;
-  border-radius: 13px;
+.paper-trading .paper-trading__header h2 {
+    margin: 0 0 9px;
+    color: var(--pt-text);
+    font-size: clamp(21px, 2vw, 27px);
+    font-weight: 750;
+    letter-spacing: -0.7px;
 }
 
-.paper-trading__balance span {
-  color: #91a0b8;
-  font-size: 12px;
+.paper-trading .paper-trading__subtitle {
+    margin: 0;
+    color: var(--pt-muted);
+    font-size: 14px;
+    line-height: 1.7;
 }
 
-.paper-trading__balance strong {
-  color: #f5f7ff;
-  font-family: 'Manrope', sans-serif;
+.paper-trading .paper-trading__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 9px 15px;
+
+    color: var(--pt-primary);
+    background: rgba(255, 45, 149, 0.09);
+
+    border: 1px solid rgba(255, 45, 149, 0.38);
+    border-radius: 30px;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    white-space: nowrap;
 }
 
-.paper-trading__field label {
-  color: #cbd5e1;
-  font-size: 12px;
+.paper-trading .paper-trading__badge::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--pt-success);
+    box-shadow: 0 0 10px rgba(53, 214, 160, 0.65);
 }
 
-.paper-trading__field input {
-  padding: 12px;
-  background: #0a1220;
-  border-color: #2d3b53;
-  border-radius: 9px;
+/* =========================================
+   AVAILABLE VIRTUAL CASH
+========================================= */
+
+.paper-trading .paper-trading__balance {
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+
+    padding: 24px 26px;
+    margin-bottom: 27px;
+
+    background:
+        linear-gradient(
+            110deg,
+            rgba(255, 45, 149, 0.13),
+            rgba(0, 123, 167, 0.10)
+        ),
+        #0a172b;
+
+    border: 1px solid rgba(255, 45, 149, 0.32);
+    border-radius: 16px;
+
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease;
 }
 
-.paper-trading__field input:focus {
-  outline: none;
-  border-color: #818cf8;
-  box-shadow: 0 0 0 3px #818cf81c;
+.paper-trading .paper-trading__balance:hover {
+    transform: translateY(-2px);
+    border-color: var(--pt-primary);
 }
 
-.paper-trading__buy {
-  background: #6366f1;
+.paper-trading .paper-trading__balance span {
+    color: var(--pt-muted);
+    font-size: 14px;
+    font-weight: 600;
 }
 
-.paper-trading__sell {
-  background: #26364d;
+.paper-trading .paper-trading__balance strong {
+    color: var(--pt-success);
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 800;
+    letter-spacing: -0.7px;
+    overflow-wrap: anywhere;
+    text-shadow: 0 0 18px rgba(53, 214, 160, 0.15);
 }
 
-.paper-trading__actions button {
-  min-height: 40px;
-  border-radius: 9px;
+/* =========================================
+   TRADE FORM
+========================================= */
+
+.paper-trading .paper-trading__form {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 19px;
+
+    padding: 24px;
+    margin-bottom: 20px;
+
+    background: rgba(3, 12, 26, 0.58);
+    border: 1px solid rgba(23, 59, 88, 0.9);
+    border-radius: 16px;
 }
 
-.paper-trading__table-wrap {
-  border: 1px solid #263249;
-  border-radius: 11px;
+.paper-trading .paper-trading__field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
 }
 
-.paper-trading__table-wrap th {
-  background: #111d30;
-  color: #9eacc4;
+.paper-trading .paper-trading__field label {
+    color: #dce6f3;
+    font-size: 13px;
+    font-weight: 650;
 }
 
-.paper-trading__table-wrap th,
-.paper-trading__table-wrap td {
-  padding: 13px 15px;
+.paper-trading .paper-trading__field input {
+    width: 100%;
+    min-width: 0;
+    height: 49px;
+
+    padding: 0 15px;
+
+    color: var(--pt-text);
+    background: #050e1d;
+
+    border: 1px solid #23445e;
+    border-radius: 9px;
+    outline: none;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
 }
 
-.paper-trading__table-wrap tbody tr:hover {
-  background: #ffffff06;
+.paper-trading .paper-trading__field input::placeholder {
+    color: #718096;
+    opacity: 1;
 }
 
-.paper-trading__message {
-  border-color: #35435b;
-  background: #0b1423;
+.paper-trading .paper-trading__field input:hover {
+    border-color: var(--pt-secondary);
 }
 
-.paper-trading__disclaimer {
-  line-height: 1.7;
+.paper-trading .paper-trading__field input:focus {
+    background: #081629;
+    border-color: var(--pt-primary);
+
+    box-shadow: 0 0 0 3px rgba(255, 45, 149, 0.13);
 }
+
+.paper-trading .paper-trading__field input::-webkit-inner-spin-button,
+.paper-trading .paper-trading__field input::-webkit-outer-spin-button {
+    opacity: 0.6;
+}
+
+/* =========================================
+   BUY / SELL ACTIONS
+========================================= */
+
+.paper-trading .paper-trading__actions {
+    grid-column: 1 / -1;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+
+    margin-top: 2px;
+}
+
+.paper-trading .paper-trading__actions button {
+    min-width: 150px;
+    min-height: 47px;
+
+    padding: 12px 23px;
+
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 750;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.22s ease,
+        box-shadow 0.22s ease,
+        background 0.22s ease,
+        border-color 0.22s ease;
+}
+
+.paper-trading .paper-trading__buy {
+    color: #ffffff;
+    background: linear-gradient(110deg, #ff2d95, #e8177f);
+    border: 1px solid var(--pt-primary);
+    box-shadow: 0 6px 18px rgba(255, 45, 149, 0.16);
+}
+
+.paper-trading .paper-trading__buy:hover {
+    background: linear-gradient(110deg, #ff48a5, #f0208c);
+    transform: translateY(-3px);
+    box-shadow: 0 9px 23px rgba(255, 45, 149, 0.28);
+}
+
+.paper-trading .paper-trading__sell {
+    color: #55c9ed;
+    background: rgba(0, 123, 167, 0.10);
+    border: 1px solid var(--pt-secondary);
+}
+
+.paper-trading .paper-trading__sell:hover {
+    color: #ffffff;
+    background: var(--pt-secondary);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 123, 167, 0.22);
+}
+
+.paper-trading .paper-trading__actions button:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.paper-trading .paper-trading__actions button:focus-visible {
+    outline: 2px solid var(--pt-primary);
+    outline-offset: 4px;
+}
+
+/* =========================================
+   STATUS / FEEDBACK MESSAGE
+========================================= */
+
+.paper-trading .paper-trading__message {
+    padding: 14px 17px;
+    margin: 0 0 24px;
+
+    color: #e9f5ff;
+    background: rgba(0, 123, 167, 0.12);
+
+    border: 1px solid rgba(0, 123, 167, 0.45);
+    border-left: 4px solid var(--pt-secondary);
+    border-radius: 9px;
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+    animation: pt-fade-in 0.3s ease both;
+}
+
+/* =========================================
+   HOLDINGS & TRANSACTION SECTIONS
+========================================= */
+
+.paper-trading > div:not(.paper-trading__header):not(.paper-trading__balance):not(.paper-trading__form) {
+    margin-top: 27px;
+}
+
+.paper-trading > div > h3 {
+    position: relative;
+
+    margin: 0 0 17px;
+    padding-left: 14px;
+
+    color: var(--pt-text);
+    font-size: 17px;
+    font-weight: 750;
+    letter-spacing: -0.3px;
+}
+
+.paper-trading > div > h3::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 0;
+
+    width: 4px;
+    height: 17px;
+
+    background: var(--pt-primary);
+    border-radius: 5px;
+}
+
+.paper-trading > div > p:not(.paper-trading__message) {
+    padding: 20px;
+
+    color: var(--pt-muted);
+    background: rgba(0, 123, 167, 0.055);
+
+    border: 1px dashed rgba(0, 123, 167, 0.35);
+    border-radius: 10px;
+
+    font-size: 13px;
+    text-align: center;
+}
+
+/* =========================================
+   TABLES
+========================================= */
+
+.paper-trading .paper-trading__table-wrap {
+    width: 100%;
+    overflow-x: auto;
+
+    background: rgba(3, 12, 26, 0.5);
+    border: 1px solid var(--pt-border);
+    border-radius: 12px;
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--pt-secondary) #091426;
+}
+
+.paper-trading .paper-trading__table-wrap::-webkit-scrollbar {
+    height: 7px;
+}
+
+.paper-trading .paper-trading__table-wrap::-webkit-scrollbar-track {
+    background: #091426;
+}
+
+.paper-trading .paper-trading__table-wrap::-webkit-scrollbar-thumb {
+    background: var(--pt-secondary);
+    border-radius: 10px;
+}
+
+.paper-trading .paper-trading__table-wrap table {
+    width: 100%;
+    min-width: 540px;
+
+    border-collapse: collapse;
+    border-spacing: 0;
+
+    color: #dce6f3;
+    font-size: 13px;
+}
+
+.paper-trading .paper-trading__table-wrap th {
+    padding: 16px 18px;
+
+    color: #ff75b9;
+    background: rgba(255, 45, 149, 0.075);
+
+    border-bottom: 1px solid rgba(255, 45, 149, 0.25);
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-align: left;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.paper-trading .paper-trading__table-wrap td {
+    padding: 15px 18px;
+
+    color: #cbd6e5;
+    border-bottom: 1px solid rgba(23, 59, 88, 0.55);
+
+    text-align: left;
+    white-space: nowrap;
+}
+
+.paper-trading .paper-trading__table-wrap tbody tr {
+    transition: background 0.2s ease;
+}
+
+.paper-trading .paper-trading__table-wrap tbody tr:hover {
+    background: rgba(0, 123, 167, 0.10);
+}
+
+.paper-trading .paper-trading__table-wrap tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.paper-trading .paper-trading__table-wrap tbody td:first-child {
+    color: #f4f7ff;
+    font-weight: 700;
+}
+
+/* Buy / Sell transaction labels */
+
+.paper-trading .paper-trading__table-wrap td:nth-child(2) {
+    font-weight: 800;
+}
+
+.paper-trading .paper-trading__table-wrap tbody tr:has(td:nth-child(2):first-child) {
+    background: transparent;
+}
+
+/* =========================================
+   DISCLAIMER
+========================================= */
+
+.paper-trading .paper-trading__disclaimer {
+    margin: 25px 0 0;
+    padding: 15px 17px;
+
+    color: #8fa0b5;
+    background: rgba(0, 123, 167, 0.07);
+
+    border: 1px solid rgba(0, 123, 167, 0.20);
+    border-radius: 9px;
+
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes pt-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+    .paper-trading {
+        padding: 24px;
+    }
+
+    .paper-trading .paper-trading__form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
 
 @media (max-width: 600px) {
-  .paper-trading {
-    padding: 17px;
-    border-radius: 14px;
-  }
+    .paper-trading {
+        padding: 18px 14px;
+        margin: 18px 0;
+        border-radius: 15px;
+    }
 
-  .paper-trading__table-wrap table {
-    min-width: 540px;
-  }
+    .paper-trading .paper-trading__header {
+        flex-direction: column;
+        gap: 13px;
+        margin-bottom: 20px;
+    }
+
+    .paper-trading .paper-trading__header h2 {
+        font-size: 21px;
+    }
+
+    .paper-trading .paper-trading__balance {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 9px;
+
+        padding: 19px;
+        margin-bottom: 20px;
+    }
+
+    .paper-trading .paper-trading__balance strong {
+        font-size: 25px;
+    }
+
+    .paper-trading .paper-trading__form {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 17px;
+    }
+
+    .paper-trading .paper-trading__actions {
+        flex-direction: column;
+    }
+
+    .paper-trading .paper-trading__actions button {
+        width: 100%;
+    }
+
+    .paper-trading > div:not(.paper-trading__header):not(.paper-trading__balance):not(.paper-trading__form) {
+        margin-top: 23px;
+    }
+
+    .paper-trading .paper-trading__table-wrap table {
+        font-size: 12px;
+    }
+
+    .paper-trading .paper-trading__table-wrap th,
+    .paper-trading .paper-trading__table-wrap td {
+        padding: 13px 14px;
+    }
 }
 
-.trading-section-wrap .paper-trading {
-  margin-top: 0;
-} */
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .paper-trading,
+    .paper-trading *,
+    .paper-trading *::before,
+    .paper-trading *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+
+/* =========================================
+   TRANSACTION HISTORY CONTROLS
+========================================= */
+
+.paper-trading__history {
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(23, 59, 88, 0.8);
+}
+
+.paper-trading__history-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.paper-trading__history-header h3 {
+    margin: 0 0 7px;
+    padding-left: 14px;
+    color: #f4f7ff;
+    font-size: 18px;
+}
+
+.paper-trading__history-subtitle {
+    margin: 0;
+    padding-left: 14px;
+    color: #9ba9bb;
+    font-size: 12px;
+}
+
+.paper-trading__history-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+}
+
+.paper-trading__history-actions button {
+    min-height: 36px;
+    padding: 8px 13px;
+
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: all 0.22s ease;
+}
+
+.paper-trading__history-toggle {
+    color: #55c9ed;
+    background: rgba(0, 123, 167, 0.10);
+    border: 1px solid #007ba7;
+}
+
+.paper-trading__history-toggle:hover {
+    color: #ffffff;
+    background: #007ba7;
+    transform: translateY(-2px);
+}
+
+.paper-trading__clear {
+    color: #ff7590;
+    background: rgba(255, 100, 124, 0.08);
+    border: 1px solid rgba(255, 100, 124, 0.55);
+}
+
+.paper-trading__clear:hover {
+    color: #ffffff;
+    background: #d9365c;
+    border-color: #d9365c;
+    transform: translateY(-2px);
+}
+
+.paper-trading__history-actions button:focus-visible,
+.paper-trading__delete:focus-visible {
+    outline: 2px solid #ff2d95;
+    outline-offset: 3px;
+}
+
+/* =========================================
+   TRANSACTION SUMMARY
+========================================= */
+
+.paper-trading__summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+    margin-bottom: 19px;
+}
+
+.paper-trading__summary-card {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+
+    padding: 17px 18px;
+
+    background: linear-gradient(
+        140deg,
+        rgba(255, 45, 149, 0.075),
+        rgba(0, 123, 167, 0.08)
+    );
+
+    border: 1px solid rgba(23, 59, 88, 0.9);
+    border-radius: 12px;
+
+    transition:
+        transform 0.22s ease,
+        border-color 0.22s ease;
+}
+
+.paper-trading__summary-card:hover {
+    transform: translateY(-3px);
+    border-color: #007ba7;
+}
+
+.paper-trading__summary-card span {
+    color: #9ba9bb;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.paper-trading__summary-card strong {
+    color: #f4f7ff;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+/* =========================================
+   BUY / SELL LABELS
+========================================= */
+
+.paper-trading__type {
+    display: inline-block;
+    min-width: 54px;
+    padding: 5px 9px;
+
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-align: center;
+}
+
+.paper-trading__type--buy {
+    color: #45dfaa;
+    background: rgba(53, 214, 160, 0.11);
+    border: 1px solid rgba(53, 214, 160, 0.3);
+}
+
+.paper-trading__type--sell {
+    color: #ff8195;
+    background: rgba(255, 100, 124, 0.11);
+    border: 1px solid rgba(255, 100, 124, 0.3);
+}
+
+/* =========================================
+   INDIVIDUAL DELETE BUTTON
+========================================= */
+
+.paper-trading__delete {
+    padding: 6px 10px;
+
+    color: #ff8195;
+    background: rgba(255, 100, 124, 0.08);
+
+    border: 1px solid rgba(255, 100, 124, 0.35);
+    border-radius: 6px;
+
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.paper-trading__delete:hover {
+    color: #ffffff;
+    background: #d9365c;
+    border-color: #d9365c;
+    transform: translateY(-1px);
+}
+
+.paper-trading__history-note {
+    margin: 13px 0 0;
+    color: #8294aa;
+    font-size: 11px;
+    text-align: right;
+}
+
+.paper-trading__empty {
+    margin: 0;
+    padding: 23px 16px;
+
+    color: #9ba9bb;
+    background: rgba(0, 123, 167, 0.055);
+
+    border: 1px dashed rgba(0, 123, 167, 0.35);
+    border-radius: 10px;
+
+    font-size: 13px;
+    text-align: center;
+}
+
+/* =========================================
+   HISTORY RESPONSIVE
+========================================= */
+
+@media (max-width: 700px) {
+    .paper-trading__history-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .paper-trading__history-actions {
+        width: 100%;
+    }
+
+    .paper-trading__summary {
+        gap: 9px;
+    }
+
+    .paper-trading__summary-card {
+        padding: 13px 11px;
+    }
+
+    .paper-trading__summary-card span {
+        font-size: 10px;
+    }
+
+    .paper-trading__summary-card strong {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 380px) {
+    .paper-trading__summary {
+        grid-template-columns: 1fr;
+    }
+
+    .paper-trading__history-actions button {
+        flex: 1;
+    }
+}
