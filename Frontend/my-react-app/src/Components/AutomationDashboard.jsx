@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import "./AutomationDashboard.css";
 
-const API = "http://localhost:5000/api/automation";
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "http://localhost:5000").replace(/\/$/, "");
+const API = `${API_BASE_URL}/api/automation`;
 
 function normalizeSymbol(value) {
   return String(value || "").trim().toUpperCase();
