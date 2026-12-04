@@ -6,7 +6,7 @@ import HistoricalChart from "./Components/HistoricalChart";
 import PaperTrading from "./Components/PaperTrading";
 import AutomationDashboard from "./Components/AutomationDashboard";
 
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "${API_BASE_URL}").replace(/\/$/, "");
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "http://localhost:5000").replace(/\/$/, "");
 
 function App() {
   const [stock, setStock] = useState("");
@@ -126,7 +126,7 @@ function App() {
 
 
 
-      const response = await fetch("${API_BASE_URL}/api/research", {
+      const response = await fetch(`${API_BASE_URL}/api/research`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
