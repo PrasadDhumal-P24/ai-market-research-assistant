@@ -481,7 +481,7 @@ cron.schedule(
 
 
 
-const PORT = 5000;
+const PORT = process.env.PORT || 5000;
 
 app.post("/api/automation/run", async (req, res) => {
   const result = await runScheduledResearch();
@@ -590,6 +590,6 @@ app.delete("/api/automation/watchlist/:symbol", (req, res) => {
 });
 
 
-app.listen(PORT, () => {
-  console.log(`Backend running on http://localhost:${PORT}`);
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Backend running on port ${PORT}`);
 });
