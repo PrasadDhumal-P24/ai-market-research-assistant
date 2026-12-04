@@ -6,6 +6,8 @@ import HistoricalChart from "./Components/HistoricalChart";
 import PaperTrading from "./Components/PaperTrading";
 import AutomationDashboard from "./Components/AutomationDashboard";
 
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "${API_BASE_URL}").replace(/\/$/, "");
+
 function App() {
   const [stock, setStock] = useState("");
   const [message, setMessage] = useState("");
@@ -63,7 +65,7 @@ function App() {
       setMarketData(null);
 
       const response = await fetch(
-        `http://localhost:5000/api/market-search?keywords=${encodeURIComponent(stock.trim())}`
+        `${API_BASE_URL}/api/market-search?keywords=${encodeURIComponent(stock.trim())}`
       );
 
       const data = await response.json();
@@ -103,7 +105,7 @@ function App() {
         const marketSymbol = selectedAsset["1. symbol"];
 
         const marketResponse = await fetch(
-          `http://localhost:5000/api/market-data?symbol=${encodeURIComponent(marketSymbol)}`
+          `${API_BASE_URL}/api/market-data?symbol=${encodeURIComponent(marketSymbol)}`
         );
 
         const marketResult = await marketResponse.json();
@@ -124,7 +126,7 @@ function App() {
 
 
 
-      const response = await fetch("http://localhost:5000/api/research", {
+      const response = await fetch("${API_BASE_URL}/api/research", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -156,7 +158,7 @@ function App() {
       }
 
       const marketResponse = await fetch(
-        `http://localhost:5000/api/market-data?symbol=${encodeURIComponent(marketSymbol)}`
+        `${API_BASE_URL}/api/market-data?symbol=${encodeURIComponent(marketSymbol)}`
       );
 
       const marketResult = await marketResponse.json();
